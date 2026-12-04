@@ -1,0 +1,7 @@
+*.sqlite
+*.sqlite-*
+.env
+.idea/
+.vscode/
+*.test
+*.out
