@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	github.com/mattn/go-sqlite3 v1.14.22
-	go.laravel.com v0.1.1
+	go.laravel.com v0.5.0
 )
 
 require (

@@ -59,7 +59,7 @@ func (c *catalogCache) shared(ctx context.Context) *cache.Cache {
 	if c.store == "" || !hasApplication(ctx) {
 		return nil
 	}
-	return cache.Named(ctx, c.store)
+	return cache.Use(c.store)
 }
 
 func (c *catalogCache) getTenant(ctx context.Context, id string) (Tenant, bool) {

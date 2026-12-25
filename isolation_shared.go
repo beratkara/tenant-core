@@ -308,7 +308,7 @@ func (s *sharedIsolator) sessionStore(r *web.Request) session.Store {
 	tenantID, _ := Current(r)
 	sessCfg := s.manager.sessionLifetime(r)
 	return &sharedTenantSessionStore{
-		conn:     db.Writer(r),
+		conn:     db.From(db.Writer(r)),
 		tenantID: tenantID,
 		lifetime: cmp.Or(sessCfg.Lifetime, 2*time.Hour),
 	}

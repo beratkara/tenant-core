@@ -2,6 +2,7 @@ package tenantcore
 
 import (
 	"cmp"
+	"context"
 	"errors"
 	"net/http"
 	"strings"
@@ -149,7 +150,7 @@ func (m *Manager) serveInTenant(
 	// Keep the connection lease and bootstrappers alive until the response
 	// has been written: streamed responses, r.Background work, and OnFinish
 	// callbacks run after the handler returns.
-	r.OnFinish(release)
+	laravel.OnFinish(r, func(context.Context) error { release(); return nil })
 
 	if hasDomain {
 		tenantCtx = withResolvedDomain(tenantCtx, domain)

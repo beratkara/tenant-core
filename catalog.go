@@ -123,8 +123,7 @@ func encodeMetadata(data map[string]any) (*string, error) {
 }
 
 func centralWriter(ctx context.Context) context.Context {
-	central := Central(ctx)
-	return db.Writer(central).Context(central)
+	return db.Writer(Central(ctx))
 }
 
 // Find reads a tenant by ID from the central catalogue (including pending and
